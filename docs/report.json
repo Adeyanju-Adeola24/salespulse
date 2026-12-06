@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-12-06T07:29:19.831Z",
+  "range": {
+    "from": "2026-12-01",
+    "to": "2026-12-14",
+    "days": 14
+  },
+  "totals": {
+    "revenue": 904600,
+    "revenueKobo": 90460000,
+    "orders": 22,
+    "units": 51,
+    "averageOrder": 41118.18,
+    "averageOrderKobo": 4111818,
+    "products": 19,
+    "categories": 8
+  },
+  "topProducts": [
+    {
+      "product": "Infinix Hot 30 5G",
+      "revenue": 148000,
+      "revenueKobo": 14800000,
+      "units": 1,
+      "share": 16
+    },
+    {
+      "product": "Anker 20W Fast Charger",
+      "revenue": 92500,
+      "revenueKobo": 9250000,
+      "units": 5,
+      "share": 10
+    },
+    {
+      "product": "Adire Ankara Shirt",
+      "revenue": 88000,
+      "revenueKobo": 8800000,
+      "units": 4,
+      "share": 10
+    },
+    {
+      "product": "Vegetable Oil 25L",
+      "revenue": 63000,
+      "revenueKobo": 6300000,
+      "units": 2,
+      "share": 7
+    },
+    {
+      "product": "Oraimo 20000mAh Power Bank",
+      "revenue": 54000,
+      "revenueKobo": 5400000,
+      "units": 2,
+      "share": 6
+    }
+  ],
+  "byWeekday": [
+    {
+      "weekday": "Monday",
+      "revenue": 66500,
+      "revenueKobo": 6650000,
+      "units": 3,
+      "share": 7
+    },
+    {
+      "weekday": "Tuesday",
+      "revenue": 129500,
+      "revenueKobo": 12950000,
+      "units": 6,
+      "share": 14
+    },
+    {
+      "weekday": "Wednesday",
+      "revenue": 159000,
+      "revenueKobo": 15900000,
+      "units": 9,
+      "share": 18
+    },
+    {
+      "weekday": "Thursday",
+      "revenue": 103400,
+      "revenueKobo": 10340000,
+      "units": 6,
+      "share": 11
+    },
+    {
+      "weekday": "Friday",
+      "revenue": 197000,
+      "revenueKobo": 19700000,
+      "units": 6,
+      "share": 22
+    },
+    {
+      "weekday": "Saturday",
+      "revenue": 171000,
+      "revenueKobo": 17100000,
+      "units": 15,
+      "share": 19
+    },
+    {
+      "weekday": "Sunday",
+      "revenue": 78200,
+      "revenueKobo": 7820000,
+      "units": 6,
+      "share": 9
+    }
+  ],
+  "byCategory": [
+    {
+      "category": "Phones and Accessories",
+      "revenue": 216000,
+      "revenueKobo": 21600000,
+      "units": 13,
+      "share": 24
+    },
+    {
+      "category": "Electronics",
+      "revenue": 188500,
+      "revenueKobo": 18850000,
+      "units": 8,
+      "share": 21
+    },
+    {
+      "category": "Groceries",
+      "revenue": 176500,
+      "revenueKobo": 17650000,
+      "units": 9,
+      "share": 20
+    },
+    {
+      "category": "Fashion",
+      "revenue": 127500,
+      "revenueKobo": 12750000,
+      "units": 7,
+      "share": 14
+    },
+    {
+      "category": "Home and Kitchen",
+      "revenue": 83500,
+      "revenueKobo": 8350000,
+      "units": 2,
+      "share": 9
+    },
+    {
+      "category": "Handmade",
+      "revenue": 57400,
+      "revenueKobo": 5740000,
+      "units": 8,
+      "share": 6
+    },
+    {
+      "category": "Sports",
+      "revenue": 28500,
+      "revenueKobo": 2850000,
+      "units": 1,
+      "share": 3
+    },
+    {
+      "category": "Beauty",
+      "revenue": 26700,
+      "revenueKobo": 2670000,
+      "units": 3,
+      "share": 3
+    }
+  ],
+  "bestDay": {
+    "date": "2026-12-11",
+    "revenueKobo": 14800000
+  },
+  "worstDay": {
+    "date": "2026-12-14",
+    "revenueKobo": 1250000
+  },
+  "restock": [
+    {
+      "item": "Phone Stand Holder",
+      "stock": 17
+    },
+    {
+      "item": "USB-C Braided Cable 1m",
+      "stock": 40
+    }
+  ],
+  "warnings": {
+    "count": 2,
+    "sample": [
+      "line 24: no product name",
+      "line 25: no usable amount"
+    ]
+  }
+}

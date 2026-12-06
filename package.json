@@ -1,0 +1,21 @@
+{
+  "name": "salespulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns a sales CSV into a clear report: revenue, best sellers, weekday patterns and a restock list.",
+  "main": "src/cli.js",
+  "bin": {
+    "salespulse": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js --help",
+    "test": "node --test",
+    "demo": "node src/cli.js --input sample-data/sales-sample.csv --stock sample-data/stock-sample.csv",
+    "docs": "node scripts/build-docs.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

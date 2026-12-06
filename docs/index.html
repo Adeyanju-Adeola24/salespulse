@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalesPulse — turn a sales CSV into a clear report</title>
+<meta name="description" content="SalesPulse is a zero-dependency Node CLI that turns a sales CSV into revenue, best sellers, weekday patterns and a restock list.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">CLI · data pipeline · zero dependencies</p>
+    <h1>SalesPulse</h1>
+    <p class="tagline">Drop in a sales CSV. Get back revenue, best sellers, weekday patterns and a restock list.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/Adeyanju-Adeola24/salespulse">Source on GitHub</a>
+      <a class="btn ghost" href="https://adeyanju-adeola24.github.io/daily-builds/">Daily builds gallery</a>
+    </div>
+    <pre class="cmd"><code>node src/cli.js --input sales.csv --stock stock.csv --format md --out report.md</code></pre>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>Why it exists</h2>
+  <p class="lead">A shop owner opens a spreadsheet and sees rows of numbers. SalesPulse turns those rows into the three questions that actually matter: what sold, when did it sell, and what should I reorder?</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Reads real exports</h3>
+      <p>Columns are matched by name, so Shopify, WooCommerce and EkitiMarket order exports work as they are. A revenue column is optional — it is calculated from unit price × quantity.</p>
+    </article>
+    <article class="card">
+      <h3>Never crashes on messy data</h3>
+      <p>Quoted fields with commas, CRLF endings, a byte order mark, missing columns, impossible dates. Unreadable rows are skipped and counted, not fatal.</p>
+    </article>
+    <article class="card">
+      <h3>Money that adds up</h3>
+      <p>Every amount is stored as integer kobo, so totals never drift the way floating point naira does.</p>
+    </article>
+    <article class="card">
+      <h3>Three output formats</h3>
+      <p>A readable terminal report, a Markdown file you can paste into a README or email, and JSON for the next tool in your pipeline.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>What the report contains</h2>
+  <ul class="ticks">
+    <li>Headline — revenue, orders, units, average order value, date range</li>
+    <li>Top products by revenue, with each product's share</li>
+    <li>Revenue by weekday, plus the best and weakest days</li>
+    <li>Revenue by category</li>
+    <li>Restock list — stock items that did not sell, lowest stock first</li>
+    <li>Warnings — how many rows were skipped and why</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Options</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>-i, --input <file></code></td><td>Sales CSV to read (required)</td></tr>
+        <tr><td><code>-f, --format <fmt></code></td><td><code>text</code> (default), <code>md</code> or <code>json</code></td></tr>
+        <tr><td><code>-o, --out <file></code></td><td>Write the report to a file instead of the terminal</td></tr>
+        <tr><td><code>--stock <file></code></td><td>Stock CSV, to list items that did not sell</td></tr>
+        <tr><td><code>--since <date></code></td><td>Only count rows on or after this date</td></tr>
+        <tr><td><code>--top <n></code></td><td>How many products to show (default 5)</td></tr>
+        <tr><td><code>-h, --help</code></td><td>Show the help text</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Exit codes: <code>0</code> success, <code>1</code> bad input or missing file, <code>2</code> no usable rows.</p>
+</section>
+
+<section>
+  <h2>A real report</h2>
+  <p class="lead">This is the actual output of <code>npm run demo</code> on the bundled sample data — 22 sales lines across 14 days, with two broken rows skipped and reported.</p>
+  <!-- REPORT:START -->
+<div class="report">
+<div class="stats">
+<div class="stat"><div class="label">Revenue</div><div class="value green">₦904,600.00</div></div>
+<div class="stat"><div class="label">Orders</div><div class="value">22</div></div>
+<div class="stat"><div class="label">Units</div><div class="value">51</div></div>
+<div class="stat"><div class="label">Avg order</div><div class="value">₦41,118.18</div></div>
+<div class="stat"><div class="label">Products</div><div class="value">19</div></div>
+<div class="stat"><div class="label">Days covered</div><div class="value">14</div></div>
+</div>
+<p class="note">Tue 01 Dec 2026 → Mon 14 Dec 2026</p>
+<p class="sub">Top products by revenue</p>
+<div class="bars">
+<div class="bar-row"><span class="name">Infinix Hot 30 5G</span><span class="amount">₦148,000 · 16%</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span></div>
+<div class="bar-row"><span class="name">Anker 20W Fast Charger</span><span class="amount">₦92,500 · 10%</span><span class="bar-track"><span class="bar-fill" style="width:63%"></span></span></div>
+<div class="bar-row"><span class="name">Adire Ankara Shirt</span><span class="amount">₦88,000 · 10%</span><span class="bar-track"><span class="bar-fill" style="width:59%"></span></span></div>
+<div class="bar-row"><span class="name">Vegetable Oil 25L</span><span class="amount">₦63,000 · 7%</span><span class="bar-track"><span class="bar-fill" style="width:43%"></span></span></div>
+<div class="bar-row"><span class="name">Oraimo 20000mAh Power Bank</span><span class="amount">₦54,000 · 6%</span><span class="bar-track"><span class="bar-fill" style="width:36%"></span></span></div>
+</div>
+<p class="sub">Revenue by weekday</p>
+<div class="bars">
+<div class="bar-row"><span class="name">Monday</span><span class="amount">₦66,500 · 7%</span><span class="bar-track"><span class="bar-fill" style="width:34%"></span></span></div>
+<div class="bar-row"><span class="name">Tuesday</span><span class="amount">₦129,500 · 14%</span><span class="bar-track"><span class="bar-fill" style="width:66%"></span></span></div>
+<div class="bar-row"><span class="name">Wednesday</span><span class="amount">₦159,000 · 18%</span><span class="bar-track"><span class="bar-fill" style="width:81%"></span></span></div>
+<div class="bar-row"><span class="name">Thursday</span><span class="amount">₦103,400 · 11%</span><span class="bar-track"><span class="bar-fill" style="width:52%"></span></span></div>
+<div class="bar-row"><span class="name">Friday</span><span class="amount">₦197,000 · 22%</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span></div>
+<div class="bar-row"><span class="name">Saturday</span><span class="amount">₦171,000 · 19%</span><span class="bar-track"><span class="bar-fill" style="width:87%"></span></span></div>
+<div class="bar-row"><span class="name">Sunday</span><span class="amount">₦78,200 · 9%</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span></div>
+</div>
+<p class="sub">Revenue by category</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Revenue</th><th>Units</th><th>Share</th></tr></thead><tbody>
+<tr><td>Phones and Accessories</td><td>₦216,000.00</td><td>13</td><td>24%</td></tr><tr><td>Electronics</td><td>₦188,500.00</td><td>8</td><td>21%</td></tr><tr><td>Groceries</td><td>₦176,500.00</td><td>9</td><td>20%</td></tr><tr><td>Fashion</td><td>₦127,500.00</td><td>7</td><td>14%</td></tr><tr><td>Home and Kitchen</td><td>₦83,500.00</td><td>2</td><td>9%</td></tr><tr><td>Handmade</td><td>₦57,400.00</td><td>8</td><td>6%</td></tr><tr><td>Sports</td><td>₦28,500.00</td><td>1</td><td>3%</td></tr><tr><td>Beauty</td><td>₦26,700.00</td><td>3</td><td>3%</td></tr>
+</tbody></table></div>
+<p class="sub">Best and weakest days</p><ul class="ticks"><li>Best: <strong>Fri 11 Dec 2026</strong> — ₦148,000.00</li><li>Weakest: <strong>Mon 14 Dec 2026</strong> — ₦12,500.00</li></ul>
+<p class="sub">Restock — no sales in this period</p><div class="table-wrap"><table><thead><tr><th>Item</th><th>In stock</th></tr></thead><tbody><tr><td>Phone Stand Holder</td><td>17</td></tr><tr><td>USB-C Braided Cable 1m</td><td>40</td></tr></tbody></table></div>
+<div class="warnbox"><strong>2 row(s) skipped</strong><ul><li>line 24: no product name</li><li>line 25: no usable amount</li></ul></div>
+</div>
+<!-- REPORT:END -->
+</section>
+
+<section>
+  <h2>Your CSV</h2>
+  <p class="lead">These column names are recognised. Everything else is ignored, and every alias below works too.</p>
+  <pre class="cmd"><code>Date,Product,Quantity,Unit Price,Revenue,Category
+01/12/2026,Anker 20W Fast Charger,2,18500,37000,Electronics
+01/12/2026,"Palm Kernel Oil 5L, Food Grade",1,12500,12500,Groceries</code></pre>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Also accepted as</th></tr></thead>
+      <tbody>
+        <tr><td><code>date</code></td><td>day, order date, transaction date, created at, timestamp</td></tr>
+        <tr><td><code>product</code></td><td>item, name, sku, description, article</td></tr>
+        <tr><td><code>quantity</code></td><td>qty, units, count, items sold</td></tr>
+        <tr><td><code>unit_price</code></td><td>price, selling price, rate, unit</td></tr>
+        <tr><td><code>revenue</code></td><td>amount, total, sales, value, gross, turnover</td></tr>
+        <tr><td><code>category</code></td><td>type, group, department, section</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Dates may be <code>YYYY-MM-DD</code> or <code>DD/MM/YYYY</code>. Money may be <code>12500</code>, <code>12,500.00</code> or <code>₦12,500.00</code>.</p>
+</section>
+
+<section>
+  <h2>Install and run</h2>
+  <pre class="cmd"><code>git clone https://github.com/Adeyanju-Adeola24/salespulse.git
+cd salespulse
+npm test
+npm run demo</code></pre>
+  <p class="note">No dependencies, no build step, no account. Node 22.5 or newer.</p>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>SalesPulse by <a href="https://github.com/Adeyanju-Adeola24">Adeyanju-Adeola24</a> · MIT licence</p>
+</footer>
+
+</body>
+</html>
